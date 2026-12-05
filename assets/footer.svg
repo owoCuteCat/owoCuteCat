@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="130" viewBox="0 0 1200 130">
+  <defs>
+    <g id="paw">
+      <ellipse cx="0" cy="4" rx="7.5" ry="6.5"/>
+      <circle cx="-7.5" cy="-5" r="3"/>
+      <circle cx="-2.6" cy="-9.5" r="3"/>
+      <circle cx="2.6" cy="-9.5" r="3"/>
+      <circle cx="7.5" cy="-5" r="3"/>
+    </g>
+    <style>
+      .p { fill:#7cc4f2; animation: step 8s ease-out infinite both; }
+      @keyframes step {
+        0%   { opacity:0 }
+        4%   { opacity:1 }
+        55%  { opacity:1 }
+        72%  { opacity:0 }
+        100% { opacity:0 }
+      }
+      .msg { font-family:'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:20px; letter-spacing:3px; fill:#4aa8e8; }
+    </style>
+  </defs>
+
+  <use xlink:href="#paw" href="#paw" class="p" transform="translate(150,38) rotate(90) scale(1.3)"  style="animation-delay:0s"/>
+  <use xlink:href="#paw" href="#paw" class="p" transform="translate(263,60) rotate(90) scale(1.3)"  style="animation-delay:.45s"/>
+  <use xlink:href="#paw" href="#paw" class="p" transform="translate(376,38) rotate(90) scale(1.3)"  style="animation-delay:.9s"/>
+  <use xlink:href="#paw" href="#paw" class="p" transform="translate(489,60) rotate(90) scale(1.3)"  style="animation-delay:1.35s"/>
+  <use xlink:href="#paw" href="#paw" class="p" transform="translate(602,38) rotate(90) scale(1.3)"  style="animation-delay:1.8s"/>
+  <use xlink:href="#paw" href="#paw" class="p" transform="translate(715,60) rotate(90) scale(1.3)"  style="animation-delay:2.25s"/>
+  <use xlink:href="#paw" href="#paw" class="p" transform="translate(828,38) rotate(90) scale(1.3)"  style="animation-delay:2.7s"/>
+  <use xlink:href="#paw" href="#paw" class="p" transform="translate(941,60) rotate(90) scale(1.3)"  style="animation-delay:3.15s"/>
+  <use xlink:href="#paw" href="#paw" class="p" transform="translate(1054,38) rotate(90) scale(1.3)" style="animation-delay:3.6s"/>
+
+  <text class="msg" x="600" y="114" text-anchor="middle">thanks for stopping by</text>
+</svg>

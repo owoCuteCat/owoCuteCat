@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="340" viewBox="0 0 1200 340">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe4fb"/>
+      <stop offset="0.62" stop-color="#e7f5fe"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0.12" cy="0.05" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame"><rect width="1200" height="340" rx="20"/></clipPath>
+    <clipPath id="abovedesk"><polygon points="600,0 1200,0 1200,301.9 690,178 600,156.1"/></clipPath>
+
+    <g id="cloud">
+      <rect x="18" y="40" width="134" height="30" rx="15"/>
+      <circle cx="44"  cy="42" r="26"/>
+      <circle cx="82"  cy="30" r="36"/>
+      <circle cx="124" cy="44" r="26"/>
+    </g>
+    <path id="spark" d="M0 -7 L1.6 -1.6 L7 0 L1.6 1.6 L0 7 L-1.6 1.6 L-7 0 L-1.6 -1.6 Z"/>
+
+    <style>
+      text { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+
+      .drift { animation: drift linear infinite; }
+      @keyframes drift { from { transform: translateX(-280px) } to { transform: translateX(1280px) } }
+
+      .bob { animation: bob 5s ease-in-out infinite; }
+      @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+
+      .tw { fill:#7cc4f2; animation: tw 3.2s ease-in-out infinite; }
+      @keyframes tw { 0%,100% { opacity:0 } 50% { opacity:1 } }
+
+      .in1 { animation: rise .9s cubic-bezier(.2,.7,.2,1) .1s both; }
+      .in2 { animation: rise .9s cubic-bezier(.2,.7,.2,1) .25s both; }
+      .in3 { animation: rise .9s cubic-bezier(.2,.7,.2,1) .55s both; }
+      @keyframes rise { from { opacity:0; transform: translateY(14px) } to { opacity:1; transform: translateY(0) } }
+
+      .line { fill:none; stroke:#7cc4f2; stroke-width:4; stroke-linecap:round;
+              stroke-dasharray:480; stroke-dashoffset:480; animation: draw 1.4s ease-out .8s forwards; }
+      @keyframes draw { to { stroke-dashoffset:0 } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="340" fill="url(#sky)"/>
+    <rect width="1200" height="340" fill="url(#light)"/>
+
+    <!-- far clouds -->
+    <g fill="#ffffff" opacity="0.55">
+      <g class="drift" style="animation-duration:90s; animation-delay:-20s"><use xlink:href="#cloud" href="#cloud" transform="translate(0,26) scale(.55)"/></g>
+      <g class="drift" style="animation-duration:90s; animation-delay:-62s"><use xlink:href="#cloud" href="#cloud" transform="translate(0,70) scale(.45)"/></g>
+    </g>
+    <!-- mid clouds -->
+    <g fill="#ffffff" opacity="0.85">
+      <g class="drift" style="animation-duration:60s; animation-delay:-8s"><use xlink:href="#cloud" href="#cloud" transform="translate(0,120) scale(.8)"/></g>
+      <g class="drift" style="animation-duration:60s; animation-delay:-38s"><use xlink:href="#cloud" href="#cloud" transform="translate(0,60) scale(.7)"/></g>
+    </g>
+
+    <!-- text -->
+    <text class="in1" x="92" y="112" font-size="18" font-weight="600" letter-spacing="4" fill="#4aa8e8">HELLO, I'M</text>
+    <text class="in2" x="88" y="198" font-size="82" font-weight="700" letter-spacing="-1" fill="#1b75bb">owoCute<tspan fill="#4fb0ee">Cat</tspan></text>
+    <path class="line" d="M94 222 C 200 213, 340 228, 548 216"/>
+    <text class="in3" x="92" y="272" font-size="24" fill="#4d7391">Small web apps, tools &amp; bots — mostly in Python.</text>
+
+    <!-- desk-tapping cat -->
+    <!-- 12 frames x 0.14s: L, -, R, -, L, -, R, -, both, -, -, - -->
+    <g clip-path="url(#abovedesk)">
+      <g transform="translate(670,28.7) scale(1.5)" stroke-linecap="round" stroke-linejoin="round">
+        <g>
+          <animateTransform attributeName="transform" type="translate" calcMode="discrete" dur="1.68s" repeatCount="indefinite"
+                            values="0 1;0 0;0 1;0 0;0 1;0 0;0 1;0 0;0 1.6;0 0;0 0;0 0"/>
+          <!-- head -->
+          <path d="M172 112.5 C 182 105, 194 99, 204 95.5 L 211.5 86 Q 213.5 83.5 215.5 86 L 224 95.5 C 238 99.5, 256 107, 269 116.5 L 282 109.5 Q 284.6 108.2 284.6 111 L 284.5 121 C 284 127, 280.6 133, 280.8 140 C 281 148, 288 155, 292 172 L 292 190 L 160 190 L 160 125 Z"
+                fill="#ffffff"/>
+          <path d="M172 112.5 C 182 105, 194 99, 204 95.5 L 211.5 86 Q 213.5 83.5 215.5 86 L 224 95.5 C 238 99.5, 256 107, 269 116.5 L 282 109.5 Q 284.6 108.2 284.6 111 L 284.5 121 C 284 127, 280.6 133, 280.8 140 C 281 148, 288 155, 292 172"
+                fill="none" stroke="#2a7fc0" stroke-width="2.8"/>
+          <!-- face -->
+          <ellipse cx="195" cy="124" rx="3.4" ry="3.4" fill="#1b3b55">
+            <animate attributeName="ry" values="3.4;3.4;0.4;3.4" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"/>
+          </ellipse>
+          <ellipse cx="238.5" cy="138" rx="3.3" ry="3.3" fill="#1b3b55">
+            <animate attributeName="ry" values="3.3;3.3;0.4;3.3" keyTimes="0;0.93;0.96;1" dur="4.5s" repeatCount="indefinite"/>
+          </ellipse>
+          <path d="M203.8 127.5 Q 204.5 132 208.5 130.6 Q 210.5 129.8 211.2 128.8 Q 211.8 134.5 216.5 133.6 Q 219 133 220 131.5"
+                fill="none" stroke="#1b3b55" stroke-width="2.6"/>
+
+          <!-- left paw: raised -->
+          <g>
+            <animate attributeName="opacity" calcMode="discrete" dur="1.68s" repeatCount="indefinite" values="0;1;1;1;0;1;1;1;0;1;1;1"/>
+            <path d="M152 140 L 152 118 C 152 112.5, 156 109.5, 162 109.5 C 167 109.5, 171 112, 173 114.5 L 176 122 L 176 140 Z" fill="#ffffff"/>
+            <path d="M152 140 L 152 118 C 152 112.5, 156 109.5, 162 109.5 C 166.5 109.5, 169.5 111, 172 113" fill="none" stroke="#2a7fc0" stroke-width="2.8"/>
+            <path d="M171 113 C 173 115, 174.5 118, 175 121" fill="none" stroke="#2a7fc0" stroke-width="2.6"/>
+            <g fill="#f4a0bb">
+              <circle cx="157.8" cy="120.3" r="1.6"/>
+              <circle cx="161" cy="115.8" r="1.6"/>
+              <circle cx="166" cy="116.6" r="1.6"/>
+              <ellipse cx="163" cy="124.2" rx="3.3" ry="3.4"/>
+            </g>
+          </g>
+
+          <!-- right paw: raised -->
+          <g>
+            <animate attributeName="opacity" calcMode="discrete" dur="1.68s" repeatCount="indefinite" values="1;1;0;1;1;1;0;1;0;1;1;1"/>
+            <path d="M244.5 162 L 244.5 140 C 244.5 133.5, 249 129.5, 254.5 129.5 C 260 129.5, 264.5 134, 267.5 142 L 268 162 Z" fill="#ffffff"/>
+            <path d="M244.5 162 L 244.5 140 C 244.5 133.5, 249 129.5, 254.5 129.5 C 260 129.5, 264.5 134, 267.5 142" fill="none" stroke="#2a7fc0" stroke-width="2.8"/>
+            <g fill="#f4a0bb">
+              <circle cx="249.5" cy="142.5" r="1.6"/>
+              <circle cx="252.6" cy="137.4" r="1.6"/>
+              <circle cx="258" cy="139.2" r="1.6"/>
+              <ellipse cx="255.5" cy="145.5" rx="3.5" ry="3.5"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- the desk -->
+    <line x1="690" y1="178" x2="1260" y2="316.5" stroke="#2a7fc0" stroke-width="4" stroke-linecap="round"/>
+
+    <g transform="translate(670,28.7) scale(1.5)" stroke-linecap="round" stroke-linejoin="round">
+      <!-- left paw: slap -->
+      <g>
+        <animate attributeName="opacity" calcMode="discrete" dur="1.68s" repeatCount="indefinite" values="1;0;0;0;1;0;0;0;1;0;0;0"/>
+        <ellipse cx="163" cy="132.4" rx="13" ry="6" transform="rotate(13.7 163 132.4)" fill="#ffffff" stroke="#2a7fc0" stroke-width="2.8"/>
+        <g stroke="#7cc4f2" stroke-width="2">
+          <line x1="146" y1="123" x2="141" y2="118"/>
+          <line x1="152" y1="119" x2="150" y2="112.5"/>
+          <line x1="160" y1="118" x2="160.5" y2="111.5"/>
+        </g>
+      </g>
+      <!-- right paw: slap -->
+      <g>
+        <animate attributeName="opacity" calcMode="discrete" dur="1.68s" repeatCount="indefinite" values="0;0;1;0;0;0;1;0;1;0;0;0"/>
+        <ellipse cx="256" cy="155" rx="13" ry="6" transform="rotate(13.7 256 155)" fill="#ffffff" stroke="#2a7fc0" stroke-width="2.8"/>
+        <g stroke="#7cc4f2" stroke-width="2">
+          <line x1="272" y1="151" x2="278" y2="146.5"/>
+          <line x1="267" y1="146" x2="270" y2="139.5"/>
+          <line x1="259.5" y1="145" x2="260" y2="138.5"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- sparkles -->
+    <use xlink:href="#spark" href="#spark" class="tw" transform="translate(905,110)" style="animation-delay:0s"/>
+    <use xlink:href="#spark" href="#spark" class="tw" transform="translate(1102,92) scale(.7)" style="animation-delay:-1.1s"/>
+    <use xlink:href="#spark" href="#spark" class="tw" transform="translate(1120,186) scale(.55)" style="animation-delay:-2.2s"/>
+    <use xlink:href="#spark" href="#spark" class="tw" transform="translate(860,200) scale(.5)" style="animation-delay:-1.7s"/>
+
+    <!-- near cloud bank -->
+    <g fill="#ffffff">
+      <g class="drift" style="animation-duration:45s; animation-delay:-5s"><use xlink:href="#cloud" href="#cloud" transform="translate(0,288) scale(1.3)"/></g>
+      <g class="drift" style="animation-duration:45s; animation-delay:-27s"><use xlink:href="#cloud" href="#cloud" transform="translate(0,296) scale(1.1)"/></g>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="339" rx="19.5" fill="none" stroke="#d4eaf8"/>
+</svg>
