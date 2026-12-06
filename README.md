@@ -10,11 +10,7 @@
 <br />
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/owoCuteCat/owoCuteCat/output/snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/owoCuteCat/owoCuteCat/output/snake-light.svg" />
-  <img alt="contribution graph" src="https://raw.githubusercontent.com/owoCuteCat/owoCuteCat/output/snake-light.svg" />
-</picture>
+<img src="./assets/walk.svg" width="100%" alt="a little cat walking along the clouds" />
 
 <img src="./assets/footer.svg" width="100%" />
 

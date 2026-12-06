@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="150" viewBox="0 0 1200 150">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3f3fd"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="150" rx="20"/></clipPath>
+    <g id="cloud">
+      <rect x="18" y="40" width="134" height="30" rx="15"/>
+      <circle cx="44"  cy="42" r="26"/>
+      <circle cx="82"  cy="30" r="36"/>
+      <circle cx="124" cy="44" r="26"/>
+    </g>
+    <style>
+      .drift { animation: drift linear infinite; }
+      @keyframes drift { from { transform: translateX(-280px) } to { transform: translateX(1280px) } }
+
+      .walk { animation: walk 16s linear infinite; }
+      @keyframes walk { from { transform: translateX(-120px) } to { transform: translateX(1300px) } }
+
+      .bob { animation: bob .5s ease-in-out infinite; }
+      @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-3px) } }
+
+      .legA { transform-origin: 0 0; animation: swingA .5s ease-in-out infinite; }
+      .legB { transform-origin: 0 0; animation: swingB .5s ease-in-out infinite; }
+      @keyframes swingA { 0%,100% { transform: rotate(28deg) } 50% { transform: rotate(-28deg) } }
+      @keyframes swingB { 0%,100% { transform: rotate(-28deg) } 50% { transform: rotate(28deg) } }
+
+      .tail { transform-origin: 0 0; animation: tail 1.2s ease-in-out infinite; }
+      @keyframes tail { 0%,100% { transform: rotate(-8deg) } 50% { transform: rotate(10deg) } }
+
+      .ground { stroke:#a9daf8; stroke-width:3; stroke-linecap:round; stroke-dasharray:2 18; animation: gnd .8s linear infinite; }
+      @keyframes gnd { from { stroke-dashoffset: 0 } to { stroke-dashoffset: 20 } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="150" fill="url(#sky)"/>
+
+    <g fill="#ffffff" opacity="0.9">
+      <g class="drift" style="animation-duration:70s; animation-delay:-10s"><use xlink:href="#cloud" href="#cloud" transform="translate(0,-14) scale(.6)"/></g>
+      <g class="drift" style="animation-duration:70s; animation-delay:-45s"><use xlink:href="#cloud" href="#cloud" transform="translate(0,-6) scale(.5)"/></g>
+    </g>
+
+    <line class="ground" x1="0" y1="124" x2="1200" y2="124"/>
+
+    <!-- walking cat (faces right) -->
+    <g class="walk">
+      <g transform="translate(0,96)">
+        <g class="bob" stroke="#2a7fc0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- back legs -->
+          <g transform="translate(-22,10)"><line class="legB" x1="0" y1="0" x2="0" y2="18"/></g>
+          <g transform="translate(-12,10)"><line class="legA" x1="0" y1="0" x2="0" y2="18"/></g>
+          <!-- tail -->
+          <g transform="translate(-34,-6)"><path class="tail" d="M0 0 C -16 -2, -22 -16, -14 -26" fill="none"/></g>
+          <!-- body -->
+          <rect x="-36" y="-16" width="72" height="30" rx="15" fill="#ffffff"/>
+          <!-- front legs -->
+          <g transform="translate(12,10)"><line class="legA" x1="0" y1="0" x2="0" y2="18"/></g>
+          <g transform="translate(22,10)"><line class="legB" x1="0" y1="0" x2="0" y2="18"/></g>
+          <!-- head -->
+          <path d="M26 -14 L 28 -34 L 38 -26 C 42 -27, 48 -27, 52 -26 L 62 -34 L 64 -14 C 66 -6, 58 4, 45 4 C 32 4, 24 -6, 26 -14 Z" fill="#ffffff"/>
+          <circle cx="40" cy="-14" r="2.2" fill="#1b3b55" stroke="none"/>
+          <circle cx="54" cy="-14" r="2.2" fill="#1b3b55" stroke="none"/>
+          <path d="M43 -7 Q 44.5 -4 47 -7 Q 49.5 -4 51 -7" fill="none" stroke="#1b3b55" stroke-width="1.8"/>
+          <ellipse cx="34" cy="-8" rx="3.4" ry="2.2" fill="#ffb8cc" stroke="none"/>
+          <ellipse cx="58" cy="-8" rx="3.4" ry="2.2" fill="#ffb8cc" stroke="none"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="149" rx="19.5" fill="none" stroke="#d4eaf8"/>
+</svg>
